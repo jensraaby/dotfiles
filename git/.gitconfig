@@ -13,8 +13,12 @@
   excludesfile = ~/.config/git/ignore
   pager = less -x2
 
+[init]
+  defaultBranch = main
+
 [push]
   default = current
+  autoSetupRemote = true
 
 [pull]
   rebase = true

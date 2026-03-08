@@ -11,11 +11,16 @@ fi
 # 2. Brew bundle (installs stow, starship, and other tools)
 brew bundle --file="$DOTFILES/Brewfile"
 
-# 3. Stow packages
+# 3. Back up existing dotfiles before stowing
+for f in ~/.zshrc ~/.zshenv ~/.zprofile ~/.gitconfig; do
+  [[ -f "$f" && ! -L "$f" ]] && mv "$f" "$f.bak" && echo "Backed up $f"
+done
+
+# 4. Stow packages
 cd "$DOTFILES"
 stow zsh git starship
 
-# 4. Optional: work package
+# 5. Optional: work package
 read -rp "Set up work config? [y/N] " yn
 if [[ "$yn" =~ ^[Yy]$ ]]; then
   stow work

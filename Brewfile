@@ -5,6 +5,7 @@ brew "jq"
 brew "stow"
 brew "starship"
 brew "the_silver_searcher"
+brew "ripgrep"
 brew "watch"
 
 # Apps
