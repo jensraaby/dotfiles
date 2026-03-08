@@ -13,7 +13,14 @@ brew bundle --file="$DOTFILES/Brewfile"
 
 # 3. Back up existing dotfiles before stowing
 for f in ~/.zshrc ~/.zshenv ~/.zprofile ~/.gitconfig; do
-  [[ -f "$f" && ! -L "$f" ]] && mv "$f" "$f.bak" && echo "Backed up $f"
+  if [[ -f "$f" && ! -L "$f" ]]; then
+    if [[ -f "$f.bak" ]]; then
+      echo "ERROR: $f.bak already exists. Remove it or $f manually, then re-run." >&2
+      exit 1
+    fi
+    mv "$f" "$f.bak"
+    echo "Backed up $f → $f.bak"
+  fi
 done
 
 # 4. Stow packages

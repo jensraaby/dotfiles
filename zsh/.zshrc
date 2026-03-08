@@ -29,5 +29,13 @@ command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
 # Source work config if present
 [[ -f ~/.config/zsh/work.zsh ]] && source ~/.config/zsh/work.zsh
 
+# Git aliases
+alias g='git'
+alias gst='git status'
+alias gfa='git fetch --all --prune'
+alias glo='git log --oneline --decorate'
+alias gl='git pull'
+alias gp='git push'
+
 # Starship prompt (must be last)
 eval "$(starship init zsh)"
