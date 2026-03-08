@@ -1,17 +1,15 @@
-tap "homebrew/cask"
-tap "homebrew/cask-versions"
-
-cask "github"
-cask "1Password"
-cask "Spotify"
-cask "visual-studio-code"
-cask "iterm2"
-cask "firefox-developer-edition"
-cask "rectangle"
-
-brew "the_silver_searcher"
+# CLI tools
 brew "fzf"
 brew "direnv"
-brew "watch"
 brew "jq"
-brew "youtube-dl"
+brew "stow"
+brew "starship"
+brew "the_silver_searcher"
+brew "watch"
+
+# Apps
+cask "1password"
+cask "visual-studio-code"
+cask "iterm2"
+cask "rectangle"
+cask "firefox@developer-edition"
