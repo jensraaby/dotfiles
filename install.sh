@@ -25,12 +25,12 @@ done
 
 # 4. Stow packages
 cd "$DOTFILES"
-stow zsh git starship
+stow --target="$HOME" zsh git starship
 
 # 5. Optional: work package
 read -rp "Set up work config? [y/N] " yn
 if [[ "$yn" =~ ^[Yy]$ ]]; then
-  stow work
+  stow --target="$HOME" work
   brew bundle --file="$DOTFILES/work/Brewfile"
 fi
 
