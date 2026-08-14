@@ -2,9 +2,26 @@
 
 ## Upfront Technical Spike
 
-Before implementation, conduct a time-boxed, disposable technical spike. Its goal is to experimentally determine safe Chezmoi lifecycle and confinement, unmanaged handover invariance, Git identity fail-safe mechanics, platform filtering, the core shell baseline, and host rollback/Stow coexistence. Use a separate disposable clone or worktree, temporary HOME plus all relevant temporary XDG configuration, cache, state, and data directories, explicit Chezmoi source/configuration/destination, isolated `ZDOTDIR`, sanitized environment, and fixtures only. Install no packages, change no live configuration, push nothing, and delete the prototype after capturing findings.
+The original exhaustive spike was a time-boxed, disposable experiment to determine safe Chezmoi lifecycle and confinement, unmanaged handover invariance, Git identity fail-safe mechanics, platform filtering, the core shell baseline, and host rollback/Stow coexistence. It used a separate disposable clone or worktree, temporary HOME plus all relevant temporary XDG configuration, cache, state, and data directories, explicit Chezmoi source/configuration/destination, isolated `ZDOTDIR`, sanitized environment, and fixtures only. It installed no packages, changed no live configuration, pushed nothing, and deleted the prototype after capturing findings. The pragmatic closure below permits isolated core implementation while the original exhaustive acceptance gates remain downstream.
 
 The spike deliverable is reproducible commands, results, limitations, and decisions—not production code. It must discover or validate supported Chezmoi source, configuration, destination, and state controls; test the repository-controlled lifecycle rules; and establish the phase-one performance budget and integration evidence needed below.
+
+**Spike status (2026-08-12): PRAGMATIC GO for tool selection and core
+direction only.** Manual evidence supports selecting Chezmoi `2.72.0` and
+proceeding to implementation of the confined, files-only core in an isolated
+workspace. This is not satisfaction of the original exhaustive spike-go
+criteria and does not certify live-host invariance, publication safety, or
+real-host/Stow adoption. It supersedes the prior NO-GO only for tool selection
+and core direction; the historical plan notes remain unchanged.
+
+The following are deferred downstream implementation/integration acceptance
+gates: the exhaustive Git system/global/ambiguous precedence matrix and
+legacy-global handling; real interactive initialization/enrollment persistence;
+detailed permission, symlink, and failure-rollback cases; precise Linux
+timing; the orchestrator-owned live baseline/final invariance audit;
+publication secret/history scanning; and real-host/Stow adoption preflight and
+rollback. Implementation may begin in an isolated workspace, but publication
+and host adoption remain blocked until their respective gates pass.
 
 ## Problem Statement
 
@@ -160,4 +177,12 @@ Legacy rollback means retaining the tagged legacy state and the ability to resto
 
 1Password research is justified because the credential architecture depends on choosing current, supported behavior for Shell Plugins, explicit `op run`, and the limited `op inject` case. That research belongs to credential-delivery planning and must preserve separate personal/corporate vault boundaries, avoid startup invocation, and keep CI service-account tokens out of dotfiles. It does not expand this first files-only core scope.
 
-Until the spike exits go, the parent is a spike-governed draft. Only the spike work is initially agent-ready; live personal-Mac and work-Mac adoption requires human execution. No issue identifiers are part of this specification.
+### Non-normative shell references
+
+- Alex Shepherd, [“ZSH, Oh My ZSH and Starship”](https://alexshepherd.me/posts/zsh-ohmyzsh-starship-rust/), is an illustrative community setup and a reference for later shell/presentation exploration, not a v2 dependency or prescribed procedure. Its Oh My Zsh framework and plugins, networked installers, package installation, Nerd Font assumption, and unconditional Starship initialization remain outside phase one. Transferable ideas include keeping presentation concerns in interactive Zsh, guarding optional tools, and treating fonts and terminal rendering as separate runtime capabilities; any later adoption still requires project-specific portability and startup measurements.
+- LazyVim remains a later editor-layer reference, not part of the confined phase-one core or its acceptance gate.
+
+The pragmatic core direction is agent-ready for isolated implementation, while
+the original exhaustive spike gates still govern integration, publication, and
+host adoption. Live personal-Mac and work-Mac adoption requires human
+execution. No issue identifiers are part of this specification.
